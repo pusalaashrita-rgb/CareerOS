@@ -1,8 +1,21 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ink: #0f1b2d;
+  --color-ink-soft: #1a2a42;
+  --color-paper: #f4f6f9;
+  --color-muted: #5b6b7f;
+  --color-sun: #ffc23c;
+  --color-sun-deep: #f5a800;
+  --color-mint: #2bb3a3;
+
+  --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
 @layer base {
   body {
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
   }
 }
 
@@ -19,4 +32,27 @@
 
 .animate-fade-in {
   animation: fadeSlideUp 0.28s ease-out forwards;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-in {
+  opacity: 0;
+  animation: riseIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    opacity: 1;
+    animation: none;
+  }
 }
